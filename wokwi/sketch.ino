@@ -1,7 +1,8 @@
 // Intruder Alarm - Milestone 1 Wokwi proof of concept
 // EGEN5201F - Oscar Oguledo
 //
-// Switch ON  -> ARMED. Switch OFF -> DISARMED.
+// Switch ON  -> ARMED. Motion while ARMED -> ALARM.
+// Switch OFF -> DISARMED (stops the alarm). Flip ON again to re-arm.
 // The switch position at power-up decides the starting state.
 
 const uint8_t PIN_PIR       = 27;
@@ -35,8 +36,10 @@ void setup() {
 
 void loop() {
   bool switchOn = digitalRead(PIN_SWITCH) == LOW;
+  bool motion   = digitalRead(PIN_PIR) == HIGH;
 
   // State machine
   if (!switchOn)                               setState(DISARMED);  // switch OFF: from any state
   else if (state == DISARMED)                  setState(ARMED);     // switch ON
+  else if (state == ARMED && motion)           setState(ALARM);     // motion while armed
 }
