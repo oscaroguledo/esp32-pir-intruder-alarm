@@ -42,4 +42,9 @@ void loop() {
   if (!switchOn)                               setState(DISARMED);  // switch OFF: from any state
   else if (state == DISARMED)                  setState(ARMED);     // switch ON
   else if (state == ARMED && motion)           setState(ALARM);     // motion while armed
+
+  // Outputs
+  uint32_t t = millis() - enteredAt;
+  digitalWrite(PIN_LED_GREEN, state == DISARMED);
+  digitalWrite(PIN_LED_RED, state == ARMED || (state == ALARM && (t % 250) < 125));
 }
