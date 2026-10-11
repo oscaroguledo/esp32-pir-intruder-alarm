@@ -1,7 +1,7 @@
 // Intruder Alarm - Milestone 1 Wokwi proof of concept
 // EGEN5201F - Oscar Oguledo
 //
-// Switch ON  -> ARMED. Motion while ARMED -> ALARM.
+// Switch ON  -> ARMED. Motion while ARMED -> ALARM (buzzer keeps sounding).
 // Switch OFF -> DISARMED (stops the alarm). Flip ON again to re-arm.
 // The switch position at power-up decides the starting state.
 
@@ -15,6 +15,7 @@ enum State { DISARMED, ARMED, ALARM };
 const char* NAMES[] = {"DISARMED", "ARMED", "ALARM"};
 State state = DISARMED;
 uint32_t enteredAt = 0;
+int lastTone = 0;
 
 void setState(State s) {
   if (s == state) return;
@@ -47,4 +48,10 @@ void loop() {
   uint32_t t = millis() - enteredAt;
   digitalWrite(PIN_LED_GREEN, state == DISARMED);
   digitalWrite(PIN_LED_RED, state == ARMED || (state == ALARM && (t % 250) < 125));
+
+  int note = (state == ALARM) ? (((t / 250) & 1) ? 1300 : 900) : 0;   // two-tone siren
+  if (note != lastTone) {
+    lastTone = note;
+    if (note) tone(PIN_BUZZER, note); else noTone(PIN_BUZZER);
+  }
 }
