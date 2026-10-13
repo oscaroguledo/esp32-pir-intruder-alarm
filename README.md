@@ -36,3 +36,8 @@ ESP32 intruder alarm with a PIR motion sensor, arm/disarm switch, status LEDs an
 1. Open [wokwi.com](https://wokwi.com) and create a new ESP32 (Arduino) project.
 2. Replace `sketch.ino` and `diagram.json` with the files in [`wokwi/`](wokwi/).
 3. Start the simulation, flip the switch to arm, then click the PIR sensor to simulate motion.
+
+## Report
+
+The Milestone 1 report (requirements, state-machine model and architecture) is in
+[`report/milestone-1-report.pdf`](report/milestone-1-report.pdf).
