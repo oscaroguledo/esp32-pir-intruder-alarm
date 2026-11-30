@@ -9,8 +9,6 @@
 
 A single-room intruder alarm built on an **ESP32**, with a **PIR motion sensor**, an **arm/disarm switch**, **red and green status LEDs** and a **two-tone buzzer**. The behaviour is modelled as a three-state machine (`DISARMED`, `ARMED`, `ALARM`) running in one non-blocking loop, and the whole system is simulated in Wokwi.
 
-Built for EGEN5201F *Embedded Systems Development* (Carleton University), Milestone 1: requirements, modelling and architecture.
-
 ---
 
 ## Contents
